@@ -1,0 +1,48 @@
+# ===== COMANDOS PARA SUBIR A GITHUB =====
+
+# 1. Navegar a la carpeta del proyecto
+cd C:\Users\lucxx\OneDrive\Escritorio\cv
+
+# 2. Inicializar Git
+git init
+
+# 3. Configurar Git (solo la primera vez)
+git config --global user.name "Tu Nombre Completo"
+git config --global user.email "rebolledobarbagelata@gmail.com"
+
+# 4. Agregar todos los archivos
+git add .
+
+# 5. Hacer el primer commit
+git commit -m "🚀 Initial commit: CV Landing Page con diseño responsive y animaciones"
+
+# 6. Agregar el repositorio remoto (después de crearlo en GitHub)
+git remote add origin https://github.com/Barbagelat4/cv-landing-page.git
+
+# 7. Cambiar a rama main
+git branch -M main
+
+# 8. Subir el código
+git push -u origin main
+
+# ===== COMANDOS PARA FUTURAS ACTUALIZACIONES =====
+
+# Cuando hagas cambios en el futuro:
+git add .
+git commit -m "📝 Descripción de los cambios realizados"
+git push
+
+# ===== COMANDOS ÚTILES =====
+
+# Ver estado de los archivos
+git status
+
+# Ver historial de commits
+git log --oneline
+
+# Ver diferencias
+git diff
+
+# Crear nueva rama para features
+git checkout -b nueva-feature
+git push -u origin nueva-feature

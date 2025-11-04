@@ -1,0 +1,72 @@
+# ===== ARCHIVOS Y CARPETAS A IGNORAR =====
+
+# Archivos del sistema operativo
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Archivos de IDEs y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos de Node.js (si decides usar npm en el futuro)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Archivos de logs
+*.log
+logs/
+
+# Archivos temporales
+*.tmp
+*.temp
+.cache/
+
+# Archivos de backup
+*.bak
+*.backup
+*~
+
+# Archivos de configuración local
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Carpetas de distribución (si usas build tools)
+dist/
+build/
+.next/
+.nuxt/
+
+# Archivos de testing
+coverage/
+.nyc_output/
+
+# Archivos de dependencias
+bower_components/
+
+# Archivos específicos del proyecto
+# (Agrega aquí archivos específicos que no quieras subir)
+
+# Archivos de imágenes grandes (opcional)
+# *.jpg
+# *.jpeg
+# *.png
+# *.gif
+
+# Archivos de documentación temporal
+TODO.md
+NOTES.md

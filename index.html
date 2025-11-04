@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Desarrollador Web</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle"
+        class="fixed top-4 right-4 z-50 p-3 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+        <i class="fas fa-moon dark:hidden text-gray-800"></i>
+        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#inicio" id="portfolio-title" class="text-xl font-bold hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300 cursor-pointer">Mi Portafolio</a>
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#inicio" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</a>
+                    <a href="#sobre-mi" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Sobre Mí</a>
+                    <a href="#habilidades" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Habilidades</a>
+                    <a href="#experiencia" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Experiencia</a>
+                    <a href="#contacto" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contacto</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="#inicio" class="block py-2 px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Inicio</a>
+                    <a href="#sobre-mi" class="block py-2 px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Sobre Mí</a>
+                    <a href="#habilidades" class="block py-2 px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Habilidades</a>
+                    <a href="#experiencia" class="block py-2 px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Experiencia</a>
+                    <a href="#contacto" class="block py-2 px-4 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="min-h-screen flex items-center justify-center gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="animate-fade-in">
+                <div
+                    class="w-32 h-32 mx-auto mb-8 bg-white/20 rounded-full flex items-center justify-center animate-float">
+                    <i class="fas fa-code text-4xl text-white"></i>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6">
+                    Desarrollador Web
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto">
+                    Estudiante de Ingeniería Informática especializado en desarrollo web moderno
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#sobre-mi"
+                        class="bg-white text-gray-800 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                        Conoce más
+                    </a>
+                    <a href="#contacto"
+                        class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-gray-800 transition-all duration-300 transform hover:scale-105">
+                        Contactar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full animate-float"
+            style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-20 right-10 w-16 h-16 bg-white/10 rounded-full animate-float"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-20 w-12 h-12 bg-white/10 rounded-full animate-float"
+            style="animation-delay: 1.5s;"></div>
+    </section>
+
+    <!-- Sobre Mí Section -->
+    <section id="sobre-mi" class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-16 animate-slide-up">Sobre Mí</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-up">
+                        <div
+                            class="bg-gradient-to-br from-blue-500 to-purple-600 w-64 h-64 mx-auto rounded-2xl flex items-center justify-center shadow-2xl">
+                            <i class="fas fa-user text-6xl text-white"></i>
+                        </div>
+                    </div>
+                    <div class="animate-slide-up">
+                        <h3 class="text-2xl font-semibold mb-6">Desarrollador</h3>
+                        <div class="space-y-4 text-gray-600 dark:text-gray-300">
+                            <p class="flex items-center">
+                                <i class="fas fa-birthday-cake text-blue-500 mr-3"></i>
+                                <span><strong>Edad:</strong> 23 años (25 de abril, 2002)</span>
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-blue-500 mr-3"></i>
+                                <span><strong>Ubicación:</strong> 
+                                    <a href="https://www.google.com/maps/search/Viña+del+Mar+y+San+Antonio,+Chile" 
+                                       target="_blank" 
+                                       class="text-blue-600 dark:text-blue-400 hover:underline">
+                                        Viña del Mar y San Antonio, Chile
+                                    </a>
+                                </span>
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fas fa-graduation-cap text-blue-500 mr-3"></i>
+                                <span><strong>Estudios:</strong> Ingeniería Informática (en curso)</span>
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fas fa-envelope text-blue-500 mr-3"></i>
+                                <span><strong>Email:</strong> rebolledobarbagelata@gmail.com</span>
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fas fa-phone text-blue-500 mr-3"></i>
+                                <span><strong>Teléfono:</strong> +56 9 71724941</span>
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fab fa-github text-blue-500 mr-3"></i>
+                                <span><strong>GitHub:</strong> 
+                                    <a href="https://github.com/Barbagelat4" 
+                                       target="_blank" 
+                                       class="text-blue-600 dark:text-blue-400 hover:underline">
+                                        @Barbagelat4
+                                    </a>
+                                </span>
+                            </p>
+                        </div>
+                        <p class="mt-6 text-lg leading-relaxed">
+                            Soy un desarrollador web en constante aprendizaje, con experiencia en proyectos freelancer
+                            y una sólida base en tecnologías modernas. Me apasiona crear soluciones web innovadoras
+                            y estoy siempre expandiendo mis conocimientos en el mundo del desarrollo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades Section -->
+    <section id="habilidades" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 animate-slide-up">Habilidades Técnicas</h2>
+
+            <!-- Frontend -->
+            <div class="max-w-6xl mx-auto mb-12">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Frontend Development</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <i class="fab fa-html5 text-4xl text-orange-500 mb-4 block text-center"></i>
+                        <h4 class="font-semibold text-center">HTML5</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <i class="fab fa-css3-alt text-4xl text-blue-500 mb-4 block text-center"></i>
+                        <h4 class="font-semibold text-center">CSS3</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <i class="fab fa-js-square text-4xl text-yellow-500 mb-4 block text-center"></i>
+                        <h4 class="font-semibold text-center">JavaScript</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <i class="fab fa-react text-4xl text-cyan-500 mb-4 block text-center"></i>
+                        <h4 class="font-semibold text-center">React</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl text-blue-600 mb-4 text-center font-bold">TS</div>
+                        <h4 class="font-semibold text-center">TypeScript</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl text-cyan-400 mb-4 text-center font-bold">TW</div>
+                        <h4 class="font-semibold text-center">Tailwind CSS</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend & Tools -->
+            <div class="max-w-6xl mx-auto mb-12">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Backend & Tools</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <i class="fab fa-python text-4xl text-blue-600 mb-4 block text-center"></i>
+                        <h4 class="font-semibold text-center">Python</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl text-black dark:text-white mb-4 text-center font-bold">NX</div>
+                        <h4 class="font-semibold text-center">Next.js</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl text-green-600 mb-4 text-center font-bold">UV</div>
+                        <h4 class="font-semibold text-center">Uvicorn</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <i class="fas fa-database text-4xl text-blue-700 mb-4 block text-center"></i>
+                        <h4 class="font-semibold text-center">MySQL</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl text-green-500 mb-4 text-center font-bold">MG</div>
+                        <h4 class="font-semibold text-center">MongoDB</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl text-green-600 mb-4 text-center font-bold">SB</div>
+                        <h4 class="font-semibold text-center">Supabase</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design & Data -->
+            <div class="max-w-6xl mx-auto">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Design & Data Science</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <i class="fab fa-figma text-4xl text-purple-500 mb-4 block text-center"></i>
+                        <h4 class="font-semibold text-center">Figma</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl text-orange-500 mb-4 text-center font-bold">GC</div>
+                        <h4 class="font-semibold text-center">Google Colab</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl text-blue-500 mb-4 text-center font-bold">KG</div>
+                        <h4 class="font-semibold text-center">Kaggle</h4>
+                    </div>
+                    <div class="skill-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                        <i class="fas fa-project-diagram text-4xl text-red-500 mb-4 block text-center"></i>
+                        <h4 class="font-semibold text-center">DB Design</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia Section -->
+    <section id="experiencia" class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 animate-slide-up">Experiencia</h2>
+            <div class="max-w-4xl mx-auto">
+                <div
+                    class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-700 dark:to-gray-600 p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-blue-500 p-3 rounded-full">
+                            <i class="fas fa-laptop-code text-white text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-semibold mb-2">Desarrollador Freelancer</h3>
+                            <p class="text-blue-600 dark:text-blue-400 font-medium mb-4">Proyectos Independientes</p>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                                He participado en diversos proyectos freelancer, desarrollando aplicaciones web modernas
+                                utilizando tecnologías como React, Python, y bases de datos. Mi enfoque se centra en
+                                crear soluciones eficientes y escalables.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm">Desarrollo
+                                    Web</span>
+                                <span
+                                    class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm">React</span>
+                                <span
+                                    class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full text-sm">Python</span>
+                                <span
+                                    class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm">Bases
+                                    de Datos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-12 bg-gradient-to-r from-green-50 to-blue-50 dark:from-gray-700 dark:to-gray-600 p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-green-500 p-3 rounded-full">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-semibold mb-2">Estudiante de Ingeniería Informática</h3>
+                            <p class="text-green-600 dark:text-green-400 font-medium mb-4">En Curso</p>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                                Actualmente cursando Ingeniería Informática, expandiendo constantemente mis
+                                conocimientos
+                                en desarrollo de software, estructuras de datos, algoritmos y nuevas tecnologías.
+                                Siempre buscando aplicar lo aprendido en proyectos prácticos.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm">Algoritmos</span>
+                                <span
+                                    class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm">Estructuras
+                                    de Datos</span>
+                                <span
+                                    class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full text-sm">Ingeniería
+                                    de Software</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 animate-slide-up">Contacto</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="animate-slide-up">
+                    <h3 class="text-3xl font-semibold text-center mb-8">¡Hablemos!</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-12 leading-relaxed text-center text-lg">
+                        Estoy siempre abierto a nuevas oportunidades y proyectos interesantes.
+                        Si tienes una idea o necesitas ayuda con desarrollo web, no dudes en contactarme.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+                        <div class="contact-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                            <div class="flex flex-col items-center text-center">
+                                <div class="icon-container bg-blue-500 p-4 rounded-full mb-4">
+                                    <i class="fas fa-envelope text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-lg mb-2">Email</h4>
+                                <a href="mailto:rebolledobarbagelata@gmail.com" 
+                                   class="text-blue-600 dark:text-blue-400 hover:underline text-sm break-all transition-colors duration-300">
+                                    rebolledobarbagelata@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                            <div class="flex flex-col items-center text-center">
+                                <div class="icon-container bg-green-600 p-4 rounded-full mb-4">
+                                    <i class="fab fa-whatsapp text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-lg mb-2">WhatsApp</h4>
+                                <a href="https://wa.me/56971724941?text=Hola!%20Vi%20tu%20CV%20y%20me%20interesa%20contactarte" 
+                                   target="_blank" 
+                                   class="text-green-600 dark:text-green-400 hover:underline transition-colors duration-300">
+                                    +56 9 71724941
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                            <div class="flex flex-col items-center text-center">
+                                <div class="icon-container bg-red-500 p-4 rounded-full mb-4">
+                                    <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-lg mb-2">Ubicación</h4>
+                                <a href="https://www.google.com/maps/search/Viña+del+Mar+y+San+Antonio,+Chile" 
+                                   target="_blank" 
+                                   class="text-red-600 dark:text-red-400 hover:underline text-center transition-colors duration-300">
+                                    Viña del Mar y San Antonio, Chile
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                            <div class="flex flex-col items-center text-center">
+                                <div class="icon-container bg-gray-800 dark:bg-gray-600 p-4 rounded-full mb-4">
+                                    <i class="fab fa-github text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-lg mb-2">GitHub</h4>
+                                <a href="https://github.com/Barbagelat4" 
+                                   target="_blank" 
+                                   class="text-gray-800 dark:text-gray-300 hover:text-gray-600 dark:hover:text-gray-100 hover:underline transition-colors duration-300">
+                                    @Barbagelat4
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card animate-bounce-in bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+                            <div class="flex flex-col items-center text-center">
+                                <div class="icon-container bg-purple-500 p-4 rounded-full mb-4">
+                                    <i class="fas fa-code text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-lg mb-2">Especialización</h4>
+                                <p class="text-gray-600 dark:text-gray-300 text-center">
+                                    Desarrollo Web
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="mb-4">© 2025 Desarrollador Web.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="mailto:rebolledobarbagelata@gmail.com" class="hover:text-blue-400 transition-colors"
+                    title="Email">
+                    <i class="fas fa-envelope text-xl"></i>
+                </a>
+                <a href="https://wa.me/56971724941?text=Hola!%20Vi%20tu%20CV%20y%20me%20interesa%20contactarte"
+                    target="_blank" class="hover:text-green-400 transition-colors" title="WhatsApp">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <a href="https://github.com/Barbagelat4" target="_blank" class="hover:text-blue-400 transition-colors" title="GitHub">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="#" class="hover:text-blue-400 transition-colors" title="LinkedIn">
+                    <i class="fab fa-linkedin text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
