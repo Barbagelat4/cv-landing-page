@@ -219,13 +219,38 @@ textarea:focus {
     animation-delay: 0.35s;
 }
 
-/* Estilos para el botón de tema */
-#theme-toggle {
+/* Estilos para los botones de tema */
+#theme-toggle,
+#theme-toggle-mobile {
     transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-#theme-toggle:hover {
+.dark #theme-toggle,
+.dark #theme-toggle-mobile {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#theme-toggle:hover,
+#theme-toggle-mobile:hover {
     transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dark #theme-toggle:hover,
+.dark #theme-toggle-mobile:hover {
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+/* Animación de rotación para el cambio de tema */
+#theme-toggle i,
+#theme-toggle-mobile i {
+    transition: transform 0.3s ease;
+}
+
+#theme-toggle:active i,
+#theme-toggle-mobile:active i {
+    transform: rotate(180deg);
 }
 
 /* Mejoras en la navegación */
@@ -391,11 +416,19 @@ nav a:hover::after {
         margin-bottom: 1rem;
     }
 
-    /* Theme toggle móvil */
-    #theme-toggle {
-        top: 1rem;
-        right: 1rem;
-        padding: 0.75rem;
+    /* Botones de tema móvil - mejor espaciado */
+    #theme-toggle-mobile {
+        padding: 0.5rem;
+        min-width: 40px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Asegurar que el menú móvil no interfiera */
+    .mobile-controls {
+        gap: 0.5rem;
     }
 }
 

@@ -12,21 +12,22 @@ $(document).ready(function () {
 
 // ===== GESTIÓN DE TEMA CLARO/OSCURO CON JQUERY =====
 function initializeTheme() {
-    const $themeToggle = $('#theme-toggle');
+    const $themeToggleDesktop = $('#theme-toggle');
+    const $themeToggleMobile = $('#theme-toggle-mobile');
     const $html = $('html');
 
     // Verificar preferencia guardada o usar tema claro por defecto
     const currentTheme = localStorage.getItem('theme') || 'light';
     $html.toggleClass('dark', currentTheme === 'dark');
 
-    // Event listener para el botón de cambio de tema con jQuery
-    $themeToggle.on('click', function () {
+    // Función para cambiar tema
+    function toggleTheme($button) {
         $html.toggleClass('dark');
         const newTheme = $html.hasClass('dark') ? 'dark' : 'light';
         localStorage.setItem('theme', newTheme);
 
         // Animación mejorada con jQuery
-        $themeToggle.animate({
+        $button.animate({
             transform: 'scale(0.9)'
         }, 100).animate({
             transform: 'scale(1.1)'
@@ -36,10 +37,24 @@ function initializeTheme() {
 
         // Efecto de transición suave en toda la página
         $('body').fadeOut(100).fadeIn(200);
+    }
+
+    // Event listeners para ambos botones de tema
+    $themeToggleDesktop.on('click', function () {
+        toggleTheme($(this));
     });
 
-    // Efecto hover mejorado con jQuery
-    $themeToggle.hover(
+    $themeToggleMobile.on('click', function () {
+        toggleTheme($(this));
+    });
+
+    // Efectos hover mejorados con jQuery para ambos botones
+    $themeToggleDesktop.hover(
+        function () { $(this).animate({ transform: 'scale(1.1)' }, 200); },
+        function () { $(this).animate({ transform: 'scale(1)' }, 200); }
+    );
+
+    $themeToggleMobile.hover(
         function () { $(this).animate({ transform: 'scale(1.1)' }, 200); },
         function () { $(this).animate({ transform: 'scale(1)' }, 200); }
     );

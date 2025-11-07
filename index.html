@@ -34,13 +34,6 @@
 </head>
 
 <body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
-    <!-- Theme Toggle Button -->
-    <button id="theme-toggle"
-        class="fixed top-4 right-4 z-50 p-3 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
-        <i class="fas fa-moon dark:hidden text-gray-800"></i>
-        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
-    </button>
-
     <!-- Navigation -->
     <nav
         class="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
@@ -49,8 +42,9 @@
                 <a href="#inicio" id="portfolio-title"
                     class="text-xl font-bold hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300 cursor-pointer">Mi
                     Portafolio</a>
+                
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex space-x-6">
+                <div class="hidden md:flex items-center space-x-6">
                     <a href="#inicio" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</a>
                     <a href="#sobre-mi" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Sobre
                         Mí</a>
@@ -60,13 +54,30 @@
                         class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Experiencia</a>
                     <a href="#contacto"
                         class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contacto</a>
+                    
+                    <!-- Theme Toggle Button - Desktop -->
+                    <button id="theme-toggle"
+                        class="p-2 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-all duration-300 ml-4">
+                        <i class="fas fa-moon dark:hidden text-gray-700 text-lg"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400 text-lg"></i>
+                    </button>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-toggle"
-                    class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
+                <!-- Mobile Controls -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <!-- Theme Toggle Button - Mobile -->
+                    <button id="theme-toggle-mobile"
+                        class="p-2 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-all duration-300">
+                        <i class="fas fa-moon dark:hidden text-gray-700"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-toggle"
+                        class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
             </div>
 
             <!-- Mobile Navigation Menu -->
