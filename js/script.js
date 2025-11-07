@@ -7,6 +7,7 @@ $(document).ready(function () {
     initializePortfolioTitle();
     initializeJQueryEffects();
     initializeMobileMenu();
+    initializeModernTypewriter();
 });
 
 // ===== GESTIÓN DE TEMA CLARO/OSCURO CON JQUERY =====
@@ -587,6 +588,93 @@ function debounce(func, wait) {
         clearTimeout(timeout);
         timeout = setTimeout(later, wait);
     };
+}
+
+// ===== ANIMACIÓN MODERNA DE ESCRITURA AUTOMÁTICA =====
+function initializeModernTypewriter() {
+    const $typedText = $('#typed-text');
+    const $cursor = $('.typing-cursor');
+    
+    if ($typedText.length === 0) return;
+
+    // Textos que se van a escribir y borrar
+    const texts = [
+        'Desarrollador Web',
+        'Frontend Developer',
+        'Backend Developer', 
+        'Full Stack Developer',
+        'Estudiante de Ingeniería',
+        'Freelancer'
+    ];
+
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let isPaused = false;
+
+    function typeWriter() {
+        const currentText = texts[textIndex];
+        
+        if (!isDeleting && !isPaused) {
+            // Escribiendo
+            if (charIndex < currentText.length) {
+                $typedText.text(currentText.substring(0, charIndex + 1));
+                charIndex++;
+                
+                // Velocidad variable para hacer más natural
+                const speed = Math.random() * 100 + 50;
+                setTimeout(typeWriter, speed);
+            } else {
+                // Pausa al completar el texto
+                isPaused = true;
+                setTimeout(() => {
+                    isPaused = false;
+                    isDeleting = true;
+                    typeWriter();
+                }, 2000); // Pausa de 2 segundos
+            }
+        } else if (isDeleting && !isPaused) {
+            // Borrando
+            if (charIndex > 0) {
+                $typedText.text(currentText.substring(0, charIndex - 1));
+                charIndex--;
+                
+                // Velocidad más rápida para borrar
+                setTimeout(typeWriter, 30);
+            } else {
+                // Cambiar al siguiente texto
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                
+                // Pausa antes de escribir el siguiente texto
+                setTimeout(typeWriter, 500);
+            }
+        }
+    }
+
+    // Iniciar la animación después de un pequeño delay
+    setTimeout(() => {
+        typeWriter();
+    }, 1000);
+
+    // Efecto de parpadeo mejorado para el cursor
+    setInterval(() => {
+        $cursor.fadeOut(400).fadeIn(400);
+    }, 800);
+
+    // Efecto hover en el título completo
+    $typedText.parent().hover(
+        function() {
+            $(this).animate({
+                transform: 'scale(1.02)'
+            }, 200);
+        },
+        function() {
+            $(this).animate({
+                transform: 'scale(1)'
+            }, 200);
+        }
+    );
 }
 
 // ===== MEJORAS DE ACCESIBILIDAD =====

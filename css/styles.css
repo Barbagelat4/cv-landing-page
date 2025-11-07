@@ -501,22 +501,97 @@ ECTOS JQUERY ADICIONALES ===== */
     }
 }
 
-/* Mejoras para el typing effect */
-#inicio h1 {
-    border-right: 2px solid rgba(255, 255, 255, 0.8);
+/* ===== ANIMACIÓN DE ESCRITURA MODERNA ===== */
+#typed-text {
+    display: inline-block;
+    min-height: 1.2em;
+    position: relative;
+}
+
+.typing-cursor {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.9);
+    margin-left: 3px;
+    width: 3px;
     animation: blink 1s infinite;
 }
 
 @keyframes blink {
-
-    0%,
-    50% {
-        border-color: rgba(255, 255, 255, 0.8);
+    0%, 50% {
+        opacity: 1;
     }
+    51%, 100% {
+        opacity: 0;
+    }
+}
 
-    51%,
-    100% {
-        border-color: transparent;
+/* Efecto de aparición de texto */
+.typing-text {
+    animation: typeIn 0.1s ease-in-out;
+}
+
+@keyframes typeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efecto de desaparición de texto */
+.typing-delete {
+    animation: typeOut 0.05s ease-in-out;
+}
+
+@keyframes typeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+}
+
+/* Gradiente de texto para el título */
+#typed-text {
+    background: linear-gradient(45deg, #ffffff, #e0e7ff, #c7d2fe);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Efecto de brillo en el cursor */
+.typing-cursor {
+    background: linear-gradient(45deg, #ffffff, #60a5fa);
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+    border-radius: 1px;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .typing-cursor {
+        width: 2px;
+        margin-left: 2px;
+    }
+    
+    #typed-text {
+        background-size: 150% 150%;
     }
 }
 
