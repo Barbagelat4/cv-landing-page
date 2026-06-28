@@ -8,6 +8,7 @@ $(document).ready(function () {
     initializeJQueryEffects();
     initializeMobileMenu();
     initializeModernTypewriter();
+    initializeDynamicAge();
 });
 
 // ===== GESTIÓN DE TEMA CLARO/OSCURO CON JQUERY =====
@@ -721,3 +722,61 @@ document.addEventListener('focusout', function (e) {
         e.target.style.outlineOffset = '';
     }
 });
+
+// ===== CÁLCULO DINÁMICO DE EDAD =====
+function initializeDynamicAge() {
+    console.log('Iniciando cálculo dinámico de edad...');
+    const birthDate = new Date(2002, 3, 25); // 25 de abril de 2002 (mes 3 = abril, porque enero es 0)
+    
+    function calculateAge() {
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        // Si no ha llegado el cumpleaños este año, restar 1
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        
+        console.log(`Edad calculada: ${age} años`);
+        return age;
+    }
+    
+    function updateAge() {
+        const currentAge = calculateAge();
+        const $ageElement = $('#dynamic-age');
+        
+        console.log('Elemento encontrado:', $ageElement.length > 0);
+        
+        if ($ageElement.length) {
+            console.log(`Actualizando edad de ${$ageElement.text()} a ${currentAge}`);
+            // Animación suave al actualizar la edad
+            $ageElement.fadeOut(300, function() {
+                $(this).text(currentAge).fadeIn(300);
+            });
+        } else {
+            console.error('No se encontró el elemento #dynamic-age');
+        }
+    }
+    
+    // Actualizar la edad inmediatamente
+    updateAge();
+    
+    // Verificar cada día si cambió la edad (cada 24 horas)
+    setInterval(updateAge, 24 * 60 * 60 * 1000);
+    
+    // También verificar cada minuto durante el día del cumpleaños
+    const today = new Date();
+    const isBirthday = today.getMonth() === birthDate.getMonth() && 
+                      today.getDate() === birthDate.getDate();
+    
+    if (isBirthday) {
+        // En el día del cumpleaños, verificar cada minuto por si cambia a medianoche
+        setInterval(updateAge, 60 * 1000);
+        
+        // Mostrar mensaje especial de cumpleaños
+        setTimeout(() => {
+            showJQueryNotification('🎉 ¡Hoy es mi cumpleaños! 🎂', 'success');
+        }, 2000);
+    }
+}
