@@ -467,6 +467,35 @@
 
     <!-- Custom JavaScript -->
     <script src="js/script.js"></script>
+    
+    <!-- Fallback para cálculo de edad si hay problemas con jQuery -->
+    <script>
+        // Backup simple sin jQuery
+        function calculateAgeBackup() {
+            const birthDate = new Date(2002, 3, 25); // 25 de abril de 2002
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
+        
+        // Actualizar edad cuando la página carga
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const ageElement = document.getElementById('dynamic-age');
+                if (ageElement) {
+                    const currentAge = calculateAgeBackup();
+                    console.log('Actualizando edad (fallback):', currentAge);
+                    ageElement.textContent = currentAge;
+                }
+            }, 1000);
+        });
+    </script>
 </body>
 
 </html>
